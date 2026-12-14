@@ -50,6 +50,11 @@ content:
         type: boolean
         default: true
         description: 关闭后网站不再展示此条目。仓库及历史仍公开，请勿存放保密内容。
+      - name: announce
+        label: 同时在首页展示这篇论文的最新状态
+        type: boolean
+        default: false
+        description: 开启后首页动态会跟随公开状态更新。关闭后恢复原有手动动态。
       - name: coauthors
         label: 合作者
         type: string

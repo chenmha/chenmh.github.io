@@ -13,7 +13,7 @@ title                    : "Minhao's website"
 title_separator          : "-"
 name                     : &name "Minhao Chen"
 description              : &description "Research and publications by Minhao Chen, Shenzhen University."   # Update this with a general description of your site, this is the default if not overridden by a page
-url                      : "http://www.chenminhao.com" # The base hostname & protocol for your site e.g. "https://[your GitHub username].github.io",
+url                      : "https://www.chenminhao.com" # The base hostname & protocol for your site e.g. "https://[your GitHub username].github.io",
                                                            # or if you already have some other page hosted on Github then use "https://[your GitHub username].github.io/[Your Repo Name]"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
 repository               : "chenmha/chenmh.github.io"
