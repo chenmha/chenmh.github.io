@@ -36,7 +36,7 @@ content:
         type: select
         required: true
         default: working-paper
-        description: Accepted 和 Forthcoming 会进入 Publications 和网页 CV，正式发表后选择 Published。
+        description: Accepted 和 Forthcoming 会进入 Publications 和网页 CV。切换栏目后可用左侧「论文排序」调整位置。
         options:
           values:
             - {value: working-paper, label: Working Paper}
@@ -72,7 +72,7 @@ content:
       - name: publication_date
         label: 发表日期（可选）
         type: string
-        description: 同一年内按日期倒序，使用 YYYY-MM-DD 格式。
+        description: 使用 YYYY-MM-DD 格式。展示次序在左侧「论文排序」中调整。
       - name: details
         label: 卷、期和页码
         type: string
@@ -102,12 +102,26 @@ content:
         label: 完整摘要
         type: rich-text
       - name: position
-        label: 工作论文与待刊论文排序
         type: number
-        description: 数字越小越靠前，留空优先显示。
+        hidden: true
       - name: permalink
         type: string
         hidden: true
+  - name: paper-order
+    label: 论文排序
+    type: file
+    path: _data/paper_order.yml
+    fields:
+      - name: items
+        label: 按展示顺序拖动论文
+        type: reference
+        list: true
+        description: 拖动后保存。各栏目只取本组论文的相对顺序，网页 CV 与 Publications 同步。新论文默认在本组末尾，添加到此列表即可调整。移出排序不会删除论文。
+        options:
+          collection: papers
+          value: "{path}"
+          label: "{title}"
+          search: title,coauthors,venue,rr_venue
   - name: news
     label: 首页动态
     type: file

@@ -1,6 +1,6 @@
 {% comment %}Use the same grouping for Publications and the web CV. Old URLs are independent of the status.{% endcomment %}
 {% assign accepted_states = "accepted,forthcoming,published" | split: "," %}
-{% assign papers = site.papers | sort: "position" %}
+{% include ordered-papers.html %}
 {% if include.mode == "working" %}
   {% assign paper_number = 0 %}
   {% for paper in papers %}
@@ -10,7 +10,7 @@
     {% endunless %}
   {% endfor %}
 {% else %}
-  {% assign published_papers = papers | where: "status", "published" | sort: "publication_date", "first" | sort: "year", "first" | reverse %}
+  {% assign published_papers = papers | where: "status", "published" %}
   {% if include.mode == "cv" %}<ul class="papers-cv">{% endif %}
   {% assign pending_count = 0 %}
   {% for paper in papers %}

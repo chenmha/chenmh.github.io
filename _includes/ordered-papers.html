@@ -1,0 +1,21 @@
+{% comment %}
+  Pages CMS stores references by path, so editing a title or changing a
+  paper's status does not break its ordering. Ignore stale or repeated
+  references. Newly published papers appear even before they are ranked.
+{% endcomment %}
+{% assign papers = "" | split: "," %}
+{% assign ranked_paths = "" | split: "," %}
+{% for path in site.data.paper_order.items %}
+  {% if path == nil or path == empty %}{% continue %}{% endif %}
+  {% if ranked_paths contains path %}{% continue %}{% endif %}
+  {% assign ranked = site.papers | where: "path", path | first %}
+  {% if ranked %}
+    {% assign papers = papers | push: ranked %}
+    {% assign ranked_paths = ranked_paths | push: path %}
+  {% endif %}
+{% endfor %}
+{% for candidate in site.papers %}
+  {% unless ranked_paths contains candidate.path %}
+    {% assign papers = papers | push: candidate %}
+  {% endunless %}
+{% endfor %}

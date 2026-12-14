@@ -7,7 +7,8 @@ redirect_from:
   - /about.html
 ---
 
-{% assign announcements = site.papers | where: "announce", true | sort: "position" %}
+{% include ordered-papers.html %}
+{% assign announcements = papers | where: "announce", true %}
 {% if announcements.size > 0 or site.data.news.items.size > 0 %}
 <section class="news">
   <h2>What’s new</h2>

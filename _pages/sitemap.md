@@ -11,7 +11,8 @@ permalink: /sitemap/
   </ul>
   <h2>Research</h2>
   <ul>
-    {% for paper in site.papers %}<li><a href="{{ paper.url | relative_url }}">{{ paper.title | escape }}</a></li>{% endfor %}
+    {% include ordered-papers.html %}
+    {% for paper in papers %}<li><a href="{{ paper.url | relative_url }}">{{ paper.title | escape }}</a></li>{% endfor %}
   </ul>
   <a href="/sitemap.xml">XML sitemap</a>
 </section>
