@@ -12,7 +12,10 @@
   color-scheme:dark; --paper:#171f1d; --ink:#f3f2e9; --copy:#d5dcd7; --muted:#adbbb4;
   --accent:#92cfb9; --faint:#35433e; --rule:#596d64; --hover:#24312c;
 }
-html{font-size:16px;min-height:100%;background:var(--paper)}
+html{font-size:16px;min-height:100%;background:var(--paper);scrollbar-gutter:stable}
+@supports not (scrollbar-gutter:stable){
+  @media screen{html{overflow-y:scroll}}
+}
 *{box-sizing:border-box}
 body.scholar{
   display:flex;flex-direction:column;min-height:100vh;min-height:100svh;margin:0;padding:0;
