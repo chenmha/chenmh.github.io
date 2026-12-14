@@ -7,10 +7,13 @@ redirect_from:
   - /about.html
 ---
 
-This is Minhao Chen, and I am currently an Assistant Professor at [SAFTI, Shenzhen University](https://safti.szu.edu.cn/info/1045/2643.htm). My research interests focus on sustainability, financial risk, and environmental economics, with a particular emphasis on leveraging AI methodologies to address complex challenges in these fields.
+{{ site.data.profile.intro | markdownify }}
 
-What's new
-======
-1. New working paper uploaded: [Nature Transition Risk](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5750282)
-1. Working paper revised: [Pricing the Priceless: The Financing Cost of Biodiversity Conservation](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4656780)
-
+{% if site.data.news.items.size > 0 %}
+<h1>What’s new</h1>
+<ol>
+{% for item in site.data.news.items %}
+  <li>{{ item.message | escape }} {% if item.url and item.url != empty %}<a href="{{ item.url | escape }}">{{ item.title | escape }}</a>{% else %}{{ item.title | escape }}{% endif %}</li>
+{% endfor %}
+</ol>
+{% endif %}

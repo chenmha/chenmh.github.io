@@ -1,0 +1,26 @@
+{% comment %}Use the same grouping for Publications and the web CV. Old URLs are independent of the status.{% endcomment %}
+{% assign accepted_states = "accepted,forthcoming,published" | split: "," %}
+{% assign papers = site.papers | sort: "position" %}
+{% if include.mode == "working" %}
+  {% for paper in papers %}
+    {% unless accepted_states contains paper.status %}
+      {% include paper-row.html mode=include.mode %}
+    {% endunless %}
+  {% endfor %}
+{% else %}
+  {% assign published_papers = papers | where: "status", "published" | sort: "publication_date", "first" | sort: "year", "first" | reverse %}
+  {% if include.mode == "cv" %}<ul class="papers-cv">{% endif %}
+  {% assign pending_count = 0 %}
+  {% for paper in papers %}
+    {% if paper.status == "accepted" or paper.status == "forthcoming" %}
+      {% if pending_count == 0 and include.mode != "cv" %}<h2>Accepted &amp; Forthcoming</h2><hr>{% endif %}
+      {% assign pending_count = pending_count | plus: 1 %}
+      {% include paper-row.html mode=include.mode %}
+    {% endif %}
+  {% endfor %}
+  {% if include.mode != "cv" and published_papers.size > 0 %}<h2>Journal Articles</h2><hr>{% endif %}
+  {% for paper in published_papers %}
+    {% include paper-row.html mode=include.mode %}
+  {% endfor %}
+  {% if include.mode == "cv" %}</ul>{% endif %}
+{% endif %}

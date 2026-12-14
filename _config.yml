@@ -11,12 +11,12 @@ locale                   : "en-US"
 site_theme               : "default" # Currently available options are "default", "air"
 title                    : "Minhao's website"
 title_separator          : "-"
-name                     : &name "Your Name"
-description              : &description "Your Name's academic portfolio"   # Update this with a general description of your site, this is the default if not overridden by a page
-url                      : "https://chenmha.github.io/chenmh.github.io" # The base hostname & protocol for your site e.g. "https://[your GitHub username].github.io",
+name                     : &name "Minhao Chen"
+description              : &description "Research and publications by Minhao Chen, Shenzhen University."   # Update this with a general description of your site, this is the default if not overridden by a page
+url                      : "http://www.chenminhao.com" # The base hostname & protocol for your site e.g. "https://[your GitHub username].github.io",
                                                            # or if you already have some other page hosted on Github then use "https://[your GitHub username].github.io/[Your Repo Name]"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
-repository               : "academicpages/academicpages.github.io"
+repository               : "chenmha/chenmh.github.io"
 
 # Site Author - The following control what appear as part of the author content on the side bar.
 #               If a field is blank the icon and link will not appear, otherwise it will be shown.
@@ -78,17 +78,6 @@ author:
   xing             : # Username
   youtube          : # Username
   zhihu            : # Username
-
-# Publication Category - The following the list of publication categories and their headings
-publication_category:
-  books:
-    title: 'Books'
-  manuscripts:
-    title: 'Journal Articles'    
-  conferences:
-    title: 'Conference Papers'
-  working-paper:
-    title: 'Working Papers'
 
 # Site Settings
 teaser                   :  # filename of teaser fallback teaser image placed in /images/ for social media previews
@@ -223,12 +212,9 @@ collections:
   teaching:
     output: true
     permalink: /:collection/:path/
-  publications:
+  papers:
     output: true
-    permalink: /:collection/:path/
-  working-paper:
-    output: true
-    permalink: /:collection/:path/
+    permalink: /papers/:path/
   portfolio:
     output: true
     permalink: /:collection/:path/
@@ -266,24 +252,14 @@ defaults:
       author_profile: true
       share: true
       comments: true
-  # _publications
+  # _papers
   - scope:
       path: ""
-      type: publications
+      type: papers
     values:
-      layout: single
+      layout: paper
       author_profile: true
       share: true
-      comments: true
-  # _working-paper
-  - scope:
-      path: ""
-      type: working-paper
-    values:
-      layout: single
-      author_profile: true
-      share: true
-      comments: true
   # _portfolio
   - scope:
       path: ""

@@ -1,0 +1,10 @@
+{% assign ref = include.entry %}
+{% capture links %}
+  {% if ref.paperurl and ref.paperurl != empty %}<a href="{{ ref.paperurl | escape }}">{% if ref.paperurl contains 'ssrn.com' %}SSRN{% else %}Paper{% endif %}</a>{% endif %}
+  {% if ref.pdf and ref.pdf != empty %}<a href="{{ ref.pdf | escape }}">PDF</a>{% endif %}
+  {% if ref.doi and ref.doi != empty %}<a href="{% unless ref.doi contains '://' %}https://doi.org/{% endunless %}{{ ref.doi | escape }}">DOI</a>{% endif %}
+  {% if ref.code and ref.code != empty %}<a href="{{ ref.code | escape }}">Code &amp; Data</a>{% endif %}
+  {% if ref.bibtex and ref.bibtex != empty %}<a href="{{ ref.bibtex | escape }}">BibTeX</a>{% endif %}
+{% endcapture %}
+{% assign links = links | strip %}
+{% if links != empty %}<div class="paper-links">{{ links }}</div>{% endif %}

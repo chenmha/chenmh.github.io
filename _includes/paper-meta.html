@@ -1,0 +1,10 @@
+{% assign entry = include.entry %}
+<div class="paper-meta">
+  <span class="paper-status{% if entry.status == 'published' %} is-published{% endif %}">{{ site.data.paper_status[entry.status] | default: "Working Paper" | escape }}</span>
+  {% if entry.venue and entry.venue != empty %}<i>{{ entry.venue | escape }}</i>{% endif %}
+  {% if entry.year %}<span>{{ entry.year | escape }}</span>{% endif %}
+  {% if entry.details %}<span>{{ entry.details | escape }}</span>{% endif %}
+</div>
+{% unless include.compact %}
+  {% if entry.coauthors and entry.coauthors != empty %}<p class="paper-authors">With {{ entry.coauthors | escape }}</p>{% endif %}
+{% endunless %}

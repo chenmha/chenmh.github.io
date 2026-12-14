@@ -5,9 +5,4 @@ permalink: /working-paper/
 author_profile: true
 ---
 
-{% include base_path %}
-
-
-{% for post in site['working-paper'] %}
-  {% include archive-single.html %}
-{% endfor %}
+{% include paper-list.html mode="working" %}

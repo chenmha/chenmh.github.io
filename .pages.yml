@@ -1,0 +1,146 @@
+media:
+  - name: documents
+    label: 论文及简历
+    input: files
+    output: /files
+  - name: pictures
+    label: 图片
+    input: images
+    output: /images
+settings:
+  content:
+    merge: true
+content:
+  - name: papers
+    label: 论文管理
+    type: collection
+    path: _papers
+    filename:
+      template: "{primary}.md"
+      field: create
+    subfolders: false
+    operations:
+      rename: false
+    create:
+      label: 新增论文
+    view:
+      primary: title
+      fields: [title, status, venue, year, published]
+    fields:
+      - name: title
+        label: 论文标题
+        type: string
+        required: true
+      - name: status
+        label: 公开状态
+        type: select
+        required: true
+        default: working-paper
+        description: Accepted 和 Forthcoming 会进入 Publications 和网页 CV，正式发表后选择 Published。
+        options:
+          values:
+            - {value: working-paper, label: Working Paper}
+            - {value: under-review, label: Under Review}
+            - {value: revise-resubmit, label: "R&R"}
+            - {value: accepted, label: Accepted}
+            - {value: forthcoming, label: Forthcoming}
+            - {value: published, label: Published}
+      - name: published
+        label: 在网站展示
+        type: boolean
+        default: true
+        description: 关闭后网站不再展示此条目。仓库及历史仍公开，请勿存放保密内容。
+      - name: coauthors
+        label: 合作者
+        type: string
+        description: 按署名顺序输入，以逗号分隔。页面自动加上 With。
+      - name: venue
+        label: 期刊
+        type: string
+      - name: year
+        label: 发表年份
+        type: number
+      - name: publication_date
+        label: 发表日期（可选）
+        type: string
+        description: 同一年内按日期倒序，使用 YYYY-MM-DD 格式。
+      - name: details
+        label: 卷、期和页码
+        type: string
+      - name: paperurl
+        label: SSRN 或论文链接
+        type: string
+      - name: pdf
+        label: 公开论文 PDF
+        type: file
+        options:
+          media: documents
+      - name: doi
+        label: DOI 编号或链接
+        type: string
+      - name: code
+        label: 代码与数据链接
+        type: string
+      - name: bibtex
+        label: BibTeX 文件
+        type: file
+        options:
+          media: documents
+      - name: summary
+        label: 列表简介
+        type: text
+      - name: body
+        label: 完整摘要
+        type: rich-text
+      - name: position
+        label: 工作论文与待刊论文排序
+        type: number
+        description: 数字越小越靠前，留空优先显示。
+      - name: permalink
+        type: string
+        hidden: true
+  - name: news
+    label: 首页动态
+    type: file
+    path: _data/news.yml
+    fields:
+      - name: items
+        label: 按展示顺序排列
+        type: object
+        list: true
+        fields:
+          - {name: message, label: 动态说明, type: string, required: true}
+          - {name: title, label: 关联论文标题, type: string}
+          - {name: url, label: 论文链接, type: string}
+  - name: profile
+    label: 个人信息
+    type: file
+    path: _data/profile.yml
+    fields:
+      - {name: name, label: 姓名, type: string, required: true}
+      - name: avatar
+        label: 头像
+        type: image
+        options:
+          media: pictures
+      - {name: employer, label: 所在单位, type: string}
+      - {name: location, label: 所在城市, type: string}
+      - {name: email, label: 公开邮箱, type: string}
+      - {name: intro, label: 首页简介, type: rich-text}
+      - {name: googlescholar, label: Google Scholar, type: string}
+      - {name: orcid, label: ORCID 主页, type: string}
+      - {name: uri, label: 个人主页链接, type: string}
+  - name: resume
+    label: 个人简历
+    type: file
+    path: _data/resume.yml
+    fields:
+      - name: pdf
+        label: 上传新版简历 PDF
+        type: file
+        description: 上传后优先使用这个文件。更改网页 CV 不会改写 PDF。
+        options:
+          media: documents
+      - {name: download, label: 简历备用下载地址, type: string}
+      - {name: education, label: 教育经历, type: rich-text}
+      - {name: experience, label: 工作经历, type: rich-text}

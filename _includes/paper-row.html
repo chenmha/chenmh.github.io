@@ -1,0 +1,12 @@
+{% if include.mode == "cv" %}
+<li class="cv-paper"><a href="{{ paper.url | relative_url }}">{{ paper.title | escape }}</a>
+  {% include paper-meta.html entry=paper compact=true %}
+</li>
+{% else %}
+<article class="archive__item research-paper">
+  <h2 class="archive__item-title"><a href="{{ paper.url | relative_url }}">{{ paper.title | escape }}</a></h2>
+  {% include paper-meta.html entry=paper %}
+  {% if paper.summary and paper.summary != empty %}<p class="archive__item-excerpt">{{ paper.summary | escape }}</p>{% endif %}
+  {% include paper-links.html entry=paper %}
+</article>
+{% endif %}

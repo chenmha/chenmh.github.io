@@ -1,0 +1,15 @@
+---
+layout: default
+---
+<div id="main" role="main">
+  {% include sidebar.html %}
+  <article class="page">
+    <div class="page__inner-wrap">
+      <h1 class="page__title">{{ page.title | escape }}</h1>
+      {% include paper-meta.html entry=page %}
+      {% include paper-links.html entry=page %}
+      <section class="page__content">{{ content }}</section>
+      {% if page.share %}{% include social-share.html %}{% endif %}
+    </div>
+  </article>
+</div>
