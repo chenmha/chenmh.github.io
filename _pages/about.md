@@ -11,7 +11,7 @@ redirect_from:
 {% assign announcements = papers | where: "announce", true %}
 {% if announcements.size > 0 or site.data.news.items.size > 0 %}
 <section class="news">
-  <h2>Research Highlights</h2>
+  <h2>What’s new</h2>
   <ul>
   {% for paper in announcements %}
     <li>
