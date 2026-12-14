@@ -1,5 +1,5 @@
 ---
-title: "Pricing the priceless: the financing cost of biodiversity conservation"
+title: "Pricing the Priceless: the Financing Cost of Biodiversity Conservation"
 status: revise-resubmit
 rr_venue: Journal of Financial Economics
 published: true
