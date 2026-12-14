@@ -150,6 +150,10 @@ content:
         description: 拖动可调整顺序。普通荣誉可留空机构缩写及批准号。
         fields:
           - {name: title, label: 英文标题（不含批准号）, type: string, required: true}
+          - name: short_title
+            label: 首页简称（可选）
+            type: string
+            description: 仅用于首页动态，批准号会自动附在末尾。留空时使用完整标题。
           - {name: period, label: 年份或项目期限, type: string}
           - {name: description_zh, label: 中文说明（不含批准号）, type: text}
           - {name: agency, label: 资助机构缩写（如 NSFC）, type: string}
@@ -173,7 +177,7 @@ content:
           - name: grant_number
             label: 关联基金批准号（可选）
             type: string
-            description: 填入与「荣誉与基金」一致的批准号，自动使用基金标题、期限和详情链接。普通动态留空。找不到对应基金时该条动态不展示。
+            description: 填入与「荣誉与基金」一致的批准号，自动使用基金简称或完整标题、期限和详情链接。普通动态留空。找不到对应基金时该条动态不展示。
   - name: profile
     label: 个人信息
     type: file
