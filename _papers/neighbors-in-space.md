@@ -1,6 +1,7 @@
 ---
 title: 'Neighbors in space: satellite imagery and Chinese B-share discount'
 status: published
+coauthors: Yue Dai, Zhengyu Zuo
 published: true
 permalink: /publication/Neighbors-in-space
 venue: China Economic Review

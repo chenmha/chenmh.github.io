@@ -1,6 +1,7 @@
 ---
 title: 恐怖活动、交通运输与中国对外直接投资
 status: published
+coauthors: 蔡伟毅、孙传旺
 published: true
 permalink: /publication/恐怖活动、交通运输与中国对外直接投资
 venue: 《世界经济》

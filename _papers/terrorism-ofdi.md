@@ -1,6 +1,7 @@
 ---
 title: 东道国恐怖活动、中国对外直接投资及其区位偏好转移
 status: published
+coauthors: 蔡伟毅、孙传旺
 published: true
 permalink: /publication/2010-10-01-paper-title-number-2
 venue: 《经济学（季刊）》

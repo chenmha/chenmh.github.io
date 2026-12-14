@@ -1,6 +1,7 @@
 ---
 title: 股市波动对民间借贷的风险溢出效应：来自法院文书的证据
 status: published
+coauthors: 汪建雄、高昊宇
 published: true
 permalink: /publication/2009-10-01-paper-title-number-1
 venue: 《世界经济》
