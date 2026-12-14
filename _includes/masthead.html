@@ -4,11 +4,6 @@
   {% if page.status == "published" or page.status == "accepted" or page.status == "forthcoming" %}{% assign current = "/publications/" %}{% endif %}
 {% endif %}
 <header class="site-top frame">
-  {% unless page.url == '/' %}
-  <a href="/" class="signature" aria-label="{{ site.data.profile.name | escape }} home">
-    <span class="byline">{{ site.data.profile.name | escape }}</span>
-  </a>
-  {% endunless %}
   <nav aria-label="Main navigation" class="menu-links">
     <a href="/"{% if current == "/" %} aria-current="page"{% endif %}>Home</a>
     {% for link in site.data.navigation.main %}<a href="{{ link.url | escape }}"{% if link.url == current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>{% endfor %}
