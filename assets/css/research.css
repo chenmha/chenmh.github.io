@@ -125,7 +125,7 @@ summary:hover{text-decoration:underline;text-underline-offset:4px}
 .academic-entry{display:grid;grid-template-columns:24% minmax(0,1fr);gap:12px;border-top:1px solid var(--faint);padding:35px 0;scroll-margin-top:9rem}
 .academic-entry:first-of-type{border-color:var(--rule)}
 .academic-entry h2{font-size:clamp(24px,2.35vw,30px);line-height:1.32;text-wrap:pretty;letter-spacing:-.018em}
-.academic-entry h2 strong{font-weight:600}
+.grant h2{font-weight:400}
 .academic-entry p{margin-top:12px;color:var(--muted);font-size:16px;line-height:1.8}
 .academic-entry p strong{color:var(--ink);font-weight:650}
 .academic-entry .entry-term{font-size:14px;margin-top:6px}
