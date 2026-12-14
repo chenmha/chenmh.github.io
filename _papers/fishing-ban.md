@@ -2,7 +2,8 @@
 title: >-
   The Scientific Return of Biodiversity Conservation: Evidence from Fishing Bans
   along the Yangtze River
-status: working-paper
+status: revise-resubmit
+rr_venue: Management Science
 published: true
 announce: false
 coauthors: Lin William Cong, Haoyu Gao, G. Andrew Karolyi, Hui Wang
