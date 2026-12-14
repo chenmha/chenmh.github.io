@@ -1,0 +1,1 @@
+{{ include.award.title | escape }}{% if include.award.number and include.award.number != empty %} <span class="grant-id">({% if include.award.agency and include.award.agency != empty %}{{ include.award.agency | escape }}.{% endif %}{{ include.award.number | escape }})</span>{% endif %}

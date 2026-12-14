@@ -1,12 +1,16 @@
 ---
-layout: archive
-title: "Teaching"
+layout: research
+title: Teaching
 permalink: /teaching/
-author_profile: true
 ---
 
-{% include base_path %}
-
-{% for post in site.teaching reversed %}
-  {% include archive-single.html %}
+{% for course in site.data.teaching.courses %}
+<article class="academic-entry course">
+  <div class="entry-label">{{ course.level | escape }}</div>
+  <div>
+    <h2>{% if course.url and course.url != empty %}<a href="{{ course.url | escape }}">{{ course.title | escape }} {% include arrow.html %}</a>{% else %}{{ course.title | escape }}{% endif %}</h2>
+    {% if course.title_zh and course.title_zh != empty %}<p lang="zh-CN">{{ course.title_zh | escape }}</p>{% endif %}
+    {% if course.term and course.term != empty %}<p class="entry-term">{{ course.term | escape }}</p>{% endif %}
+  </div>
+</article>
 {% endfor %}

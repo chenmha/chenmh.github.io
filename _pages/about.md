@@ -20,6 +20,16 @@ redirect_from:
     </li>
   {% endfor %}
   {% for item in site.data.news.items %}
+    {% if item.grant_number and item.grant_number != empty %}
+      {% assign grant = site.data.awards.items | where: "number", item.grant_number | first %}
+      {% if grant %}
+        <li>
+          <div class="news-note">{{ item.message | escape }}{% if grant.period and grant.period != empty %} · {{ grant.period | escape }}{% endif %}</div>
+          <a href="/awards/#grant-{{ grant.number | slugify }}"><span>{% include award-title.html award=grant %}</span> {% include arrow.html %}</a>
+        </li>
+      {% endif %}
+      {% continue %}
+    {% endif %}
     {% if item.url and item.url != empty %}
       {% assign duplicate = announcements | where: "paperurl", item.url %}
       {% if duplicate.size > 0 %}{% continue %}{% endif %}

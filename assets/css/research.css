@@ -122,6 +122,25 @@ summary:hover{text-decoration:underline;text-underline-offset:4px}
 .directory h2{margin:8px 0 12px}
 .paper-title a span,.news li>a span,.detail h1{text-wrap:balance}
 .revision i{display:inline-block;max-width:100%;text-wrap:balance}
+.academic-entry{display:grid;grid-template-columns:24% minmax(0,1fr);gap:12px;border-top:1px solid var(--faint);padding:35px 0;scroll-margin-top:9rem}
+.academic-entry:first-of-type{border-color:var(--rule)}
+.academic-entry h2{font-size:clamp(24px,2.35vw,30px);line-height:1.32;text-wrap:pretty;letter-spacing:-.018em}
+.academic-entry h2 strong{font-weight:600}
+.academic-entry p{margin-top:12px;color:var(--muted);font-size:16px;line-height:1.8}
+.academic-entry p strong{color:var(--ink);font-weight:650}
+.academic-entry .entry-term{font-size:14px;margin-top:6px}
+.entry-label{color:var(--accent);line-height:1.6;padding-top:4px;font-weight:550;font-size:15px}
+.grant .entry-label{font:italic 490 21px/1.4 var(--roman);padding-top:2px}
+.grant-id{display:inline-block;max-width:100%}
+@media(max-width:1050px){
+  .site-top{gap:25px}
+  .menu-links{gap:20px}
+  .site-top .signature{gap:14px}
+}
+@media(max-width:930px){
+  .byline{display:none}
+  .menu-links a{font-size:14px}
+}
 @media(max-width:880px){
   .scholar .frame{width:90%}
   .intro{gap:6%;grid-template-columns:1fr 30%}
@@ -129,7 +148,7 @@ summary:hover{text-decoration:underline;text-underline-offset:4px}
   .identity h1 span{font-size:19px}
   .bio{font-size:17px}
   .contact{font-size:14px;gap:10px 18px;margin-top:20px}
-  .menu-links{gap:22px}
+  .menu-links{gap:16px}
   .byline{display:none}
   .news,.resume section{grid-template-columns:29% minmax(0,1fr)}
   .resume section{gap:15px}
@@ -165,13 +184,21 @@ summary:hover{text-decoration:underline;text-underline-offset:4px}
   .colophon{font-size:12px}
   .colophon nav{gap:13px}
 }
-@media(max-width:510px){
-  .site-top{display:grid;grid-template-columns:1fr auto;gap:8px;padding:12px 0 0}
-  .site-top .signature{gap:14px}
-  .byline{display:block;font-size:19px}
-  .menu-links{grid-row:2;grid-column:1/-1;justify-content:space-between;gap:5px}
-  .menu-links a{font-size:14px;padding:7px 0 10px}
+@media(max-width:760px){
+  .site-top{display:grid;grid-template-columns:1fr auto;gap:6px;padding:12px 0 0}
+  .byline{display:block;font-size:20px}
+  .menu-links{grid-column:1/-1;grid-row:2;justify-content:space-between;gap:7px}
+  .menu-links a{font-size:14px}
   #appearance{grid-area:1/2}
+  .academic-entry{grid-template-columns:1fr;padding:24px 0;gap:8px}
+  .academic-entry p{margin-top:8px;font-size:15px}
+}
+@media(max-width:590px){
+  .menu-links{display:grid;grid-template-columns:repeat(3,auto);gap:0 8px;justify-items:start;padding-bottom:6px}
+  .menu-links a{font-size:clamp(12px,3.45vw,15px);padding:8px 0 6px}
+}
+@media(max-width:510px){
+  .byline{font-size:19px}
   .intro{grid-template-columns:1fr 29%;column-gap:3%}
   .home,.scholar .reading{padding-top:32px}
   .identity h1{font-size:clamp(30px,9vw,44px)}

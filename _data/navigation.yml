@@ -17,9 +17,12 @@ main:
   # - title: "Talks"
   #   url: /talks/    
 
-  # - title: "Teaching"
-  #   url: /teaching/    
-    
+  - title: "Teaching"
+    url: /teaching/
+
+  - title: "Awards & Grants"
+    url: /awards/
+
   # - title: "Portfolio"
   #   url: /portfolio/
         

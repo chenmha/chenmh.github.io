@@ -4,6 +4,5 @@ items:
     url: ""
   - message: Revise & Resubmit at Management Science
     title: " The Scientific Return of Biodiversity Conservation: Evidence from Fishing Bans along the Yangtze River"
-  - message: "New working paper uploaded:"
-    title: Nature Transition Risk
-    url: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5750282
+  - message: Research grant
+    grant_number: "72602247"

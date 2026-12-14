@@ -1,0 +1,17 @@
+---
+layout: research
+title: "Awards & Grants"
+permalink: /awards/
+---
+
+{% for award in site.data.awards.items %}
+<article class="academic-entry grant"{% if award.number and award.number != empty %} id="grant-{{ award.number | slugify }}"{% endif %}>
+  <div class="entry-label">{% if award.period %}<em>{{ award.period | escape }}</em>{% endif %}</div>
+  <div>
+    <h2><strong>{% include award-title.html award=award %}</strong></h2>
+    {% if award.description_zh and award.description_zh != empty %}
+    <p lang="zh-CN">{{ award.description_zh | escape }}{% if award.number and award.number != empty %}（批准号：<strong>{{ award.number | escape }}</strong>）{% endif %}</p>
+    {% endif %}
+  </div>
+</article>
+{% endfor %}
