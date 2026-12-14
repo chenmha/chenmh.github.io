@@ -1,7 +1,9 @@
 items:
-- message: 'New working paper uploaded:'
-  title: Nature Transition Risk
-  url: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5750282
-- message: 'Working paper revised:'
-  title: 'Pricing the Priceless: The Financing Cost of Biodiversity Conservation'
-  url: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4656780
+  - message: "New working paper uploaded:"
+    title: Nature Transition Risk
+    url: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5750282
+  - message: Revise & Resubmit at Journal of Financial Economics
+    title: "Pricing the Priceless: The Financing Cost of Biodiversity Conservation"
+    url: ""
+  - message: Revise & Resubmit at Management Science
+    title: " The Scientific Return of Biodiversity Conservation: Evidence from Fishing Bans along the Yangtze River"
