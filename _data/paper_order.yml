@@ -1,8 +1,8 @@
 items:
-- _papers/fishing-ban.md
-- _papers/nature-transition-risk.md
-- _papers/pricing-the-priceless.md
-- _papers/neighbors-in-space.md
-- _papers/stock-market-volatility.md
-- _papers/terrorism-ofdi.md
-- _papers/terrorism-transportation.md
+  - _papers/pricing-the-priceless.md
+  - _papers/fishing-ban.md
+  - _papers/nature-transition-risk.md
+  - _papers/neighbors-in-space.md
+  - _papers/stock-market-volatility.md
+  - _papers/terrorism-ofdi.md
+  - _papers/terrorism-transportation.md
