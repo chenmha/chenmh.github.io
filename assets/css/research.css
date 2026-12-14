@@ -50,7 +50,7 @@ a:hover .arrow{transform:translate(2px,-2px)}
 .home{padding:clamp(44px,4.5vw,68px) 0 64px}
 .intro{display:grid;grid-template-columns:minmax(0,1fr) 29%;gap:9%;align-items:center}
 .intro.no-photo{grid-template-columns:1fr}
-.identity h1{font:460 clamp(54px,5vw,68px)/1.07 var(--roman);letter-spacing:-.05em}
+.identity h1{font:460 clamp(34px,3.25vw,40px)/1.07 var(--roman);letter-spacing:-.05em}
 .identity h1 span{font:400 clamp(21px,2vw,27px)/1.25 var(--roman);letter-spacing:.12em;white-space:nowrap;margin-left:.4em;color:var(--accent);vertical-align:.25em}
 .bio{max-width:72ch;line-height:1.55;margin-top:20px;text-wrap:pretty}
 .bio p+p,.abstract p+p,.fold p+p{margin-top:.85em}
@@ -145,7 +145,6 @@ summary:hover{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:880px){
   .scholar .frame{width:90%}
   .intro{gap:6%;grid-template-columns:1fr 30%}
-  .identity h1{font-size:54px}
   .identity h1 span{font-size:19px}
   .contact{font-size:14px;gap:10px 18px;margin-top:20px}
   .menu-links{gap:16px}
@@ -163,7 +162,7 @@ summary:hover{text-decoration:underline;text-underline-offset:4px}
   .home,.scholar .reading{padding:42px 0 60px}
   .intro{grid-template-columns:1fr 28%;gap:0 5%;align-items:center}
   .identity{display:contents}
-  .identity h1{font-size:clamp(35px,8.7vw,50px);grid-column:1;grid-row:1}
+  .identity h1{font-size:clamp(27px,7.2vw,34px);grid-column:1;grid-row:1}
   .identity h1 span{display:block;font-size:20px;margin:10px 0 0}
   .portrait{grid-column:2;grid-row:1}
   .bio,.contact{grid-column:1/-1}
@@ -198,7 +197,6 @@ summary:hover{text-decoration:underline;text-underline-offset:4px}
   .byline{font-size:19px}
   .intro{grid-template-columns:1fr 29%;column-gap:3%}
   .home,.scholar .reading{padding-top:32px}
-  .identity h1{font-size:clamp(30px,9vw,44px)}
   .contact{font-size:13px;gap:10px 16px}
   .contact a{gap:5px}
   .resume-head{display:block;margin-bottom:24px}
