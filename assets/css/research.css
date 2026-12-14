@@ -35,7 +35,7 @@ a:hover .arrow{transform:translate(2px,-2px)}
 .site-top a,.colophon a{color:var(--copy)}
 .menu-links{margin-right:auto}
 .menu-links,.colophon nav,.contact,.paper-links,.page__share{display:flex;align-items:center;gap:32px}
-.menu-links a{padding:9px 0 7px;border-bottom:1.5px solid transparent;white-space:nowrap;font-size:15px;font-weight:500}
+.menu-links a{padding:9px 0 7px;border-bottom:1.5px solid transparent;white-space:nowrap;font-size:17px;font-weight:500}
 .menu-links a:is(:hover,[aria-current]){color:var(--accent);text-decoration:none;border-color:currentColor}
 #appearance{padding:9px;margin:0 -8px 0 -13px;border:0;background:none;color:var(--copy);border-radius:50%;cursor:pointer;line-height:1}
 #appearance:hover{background:var(--hover)}
@@ -136,7 +136,7 @@ summary:hover{text-decoration:underline;text-underline-offset:4px}
 }
 @media(max-width:930px){
   .site-top{gap:18px}
-  .menu-links a{font-size:14px}
+  .menu-links a{font-size:16px}
 }
 @media(max-width:880px){
   .scholar .frame{width:90%}
@@ -150,8 +150,6 @@ summary:hover{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:680px){
   .scholar .frame{width:89%}
   .site-top{min-height:74px;gap:15px}
-  .menu-links{gap:clamp(11px,3vw,20px)}
-  .menu-links a{font-size:13px}
   #appearance{margin:0 -6px 0 -7px;padding:6px}
   .home,.scholar .reading{padding:42px 0 60px}
   .intro{grid-template-columns:1fr 28%;gap:0 5%;align-items:center}
@@ -177,14 +175,13 @@ summary:hover{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:760px){
   .site-top{display:grid;grid-template-columns:1fr auto;gap:6px;padding:12px 0 0}
   .menu-links{grid-area:1/1;margin-right:10px;align-self:center;justify-content:space-between;gap:7px}
-  .menu-links a{font-size:14px}
   #appearance{grid-area:1/2}
   .academic-entry{grid-template-columns:1fr;padding:24px 0;gap:8px}
   .academic-entry p{margin-top:8px}
 }
-@media(max-width:590px){
-  .menu-links{display:grid;grid-template-columns:repeat(3,auto);gap:0 8px;justify-items:start;padding-bottom:6px}
-  .menu-links a{font-size:clamp(12px,3.45vw,15px);padding:8px 0 6px}
+@media(max-width:640px){
+  .menu-links{display:grid;grid-template-columns:repeat(3,auto);gap:0 6px;justify-items:start;padding-bottom:6px}
+  .menu-links a{font-size:clamp(14px,3.85vw,16px);padding:8px 0 6px}
 }
 @media(max-width:510px){
   .intro{grid-template-columns:1fr 29%;column-gap:3%}
@@ -195,8 +192,7 @@ summary:hover{text-decoration:underline;text-underline-offset:4px}
   .resume-head a{margin-top:14px}
 }
 @media(max-width:365px){
-  .menu-links{margin-right:4px;column-gap:5px}
-  .menu-links a{font-size:12.5px}
+  .menu-links{grid-template-columns:repeat(2,auto)}
   .contact{gap:12px 20px}
 }
 @media(prefers-reduced-motion:reduce){.arrow{transition:none}}
