@@ -126,12 +126,12 @@ summary:hover{text-decoration:underline;text-underline-offset:4px}
 .academic-entry{display:grid;grid-template-columns:24% minmax(0,1fr);gap:12px;border-top:1px solid var(--faint);padding:35px 0;scroll-margin-top:9rem}
 .academic-entry:first-of-type{border-color:var(--rule)}
 .academic-entry h2{font-size:clamp(24px,2.35vw,30px);line-height:1.32;text-wrap:pretty;letter-spacing:-.018em}
-.grant h2{font-weight:400}
+.grant h2{font-weight:400;font-size:clamp(18px,1.6vw,19px);text-wrap:balance}
 .academic-entry p{margin-top:12px;color:var(--muted);line-height:1.75}
 .academic-entry p strong{color:var(--ink);font-weight:650}
 .academic-entry .entry-term{font-size:14px;margin-top:6px}
 .entry-label{color:var(--accent);line-height:1.6;padding-top:4px;font-weight:550;font-size:15px}
-.grant .entry-label{font:italic 490 21px/1.4 var(--roman);padding-top:2px}
+.grant .entry-label{font:italic 490 16px/1.4 var(--roman);padding-top:2px}
 .grant-id{display:inline-block;max-width:100%}
 @media(max-width:1050px){
   .site-top{gap:25px}
