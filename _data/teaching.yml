@@ -1,7 +1,7 @@
 courses:
   - title: Macroeconomics
-    title_zh: 宏观经济学
+    title_zh: ""
     level: Undergraduate
-  - title: Financial Text Mining
-    title_zh: 金融文本数据挖掘
+  - title: Financial Textual Data Mining
+    title_zh: ""
     level: Undergraduate
