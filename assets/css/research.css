@@ -58,20 +58,16 @@ a:hover .arrow{transform:translate(2px,-2px)}
 .contact{gap:14px 26px;flex-wrap:wrap;margin-top:23px;font-size:15px;font-weight:530}
 .contact a,.download,.paper-links a{display:inline-flex;align-items:center;gap:8px}
 .portrait img{display:block;width:100%;height:auto;aspect-ratio:1/1.06;object-fit:cover;border-radius:3px}
-/* Research highlights */
-.news{margin-top:clamp(36px,4vw,58px)}
-.news h2{font:700 1.25rem/1.4 var(--sans);letter-spacing:-.02em;border-bottom:1px solid var(--faint);padding-bottom:6px;margin-bottom:16px}
-.news ul{padding-left:19px;max-width:800px}
-.news li+li{margin-top:16px}
-.news li::marker{color:var(--copy)}
-.news-note{font-weight:700;font-size:1.0625rem;line-height:1.4;color:var(--ink);margin-bottom:3px;text-wrap:balance}
+.news{display:grid;grid-template-columns:26% minmax(0,1fr);border-top:1px solid var(--rule);align-items:start;margin-top:clamp(58px,6.2vw,92px);padding-top:36px}
+.news ul{padding:0;list-style:none}
+.news li+li{border-top:1px solid var(--faint);padding-top:23px;margin-top:23px}
+.news-note{font-weight:700;font-size:1.0625rem;line-height:1.4;color:var(--accent);margin-bottom:7px;text-wrap:balance}
 .news-note i{font:inherit}
-.news li>a,.news li>span{display:block;line-height:1.45;text-wrap:balance}
-.news li>span{color:var(--copy)}
-.news li>a{text-decoration:underline;text-decoration-color:var(--rule)}
-.news li>a:hover{text-decoration-color:currentColor}
+.news li>a,.news li>span{display:flex;justify-content:space-between;align-items:baseline;gap:26px;color:var(--ink);font:400 1rem/1.45 var(--roman);text-wrap:balance}
+.news li>a:hover{color:var(--accent);text-decoration:none}
+.news .arrow{width:20px;height:20px;align-self:flex-start;margin-top:2px;color:var(--accent)}
 .resume section{display:grid;grid-template-columns:32% minmax(0,1fr);border-top:1px solid var(--rule);align-items:start;padding:31px 0 36px}
-.resume h2,.abstract h2{font-size:clamp(26px,2.6vw,33px);letter-spacing:-.035em}
+.news h2,.resume h2,.abstract h2{font-size:clamp(26px,2.6vw,33px);letter-spacing:-.035em}
 .resume ul{padding:0;list-style:none}
 .paper-title a{display:flex;justify-content:space-between;align-items:baseline;gap:26px;color:var(--ink);line-height:inherit}
 .paper-title a:hover,.cv-paper>a:hover{color:var(--accent);text-decoration:none}
@@ -154,6 +150,7 @@ summary:hover{text-decoration:underline;text-underline-offset:4px}
   .contact{font-size:14px;gap:10px 18px;margin-top:20px}
   .menu-links{gap:16px}
   .byline{display:none}
+  .news{grid-template-columns:29% minmax(0,1fr)}
   .resume section{grid-template-columns:29% minmax(0,1fr);gap:15px}
 }
 @media(max-width:680px){
@@ -171,10 +168,12 @@ summary:hover{text-decoration:underline;text-underline-offset:4px}
   .portrait{grid-column:2;grid-row:1}
   .bio,.contact{grid-column:1/-1}
   .bio{margin-top:25px;max-width:none}
-  .resume section{display:block;padding-top:25px}
-  .resume h2{margin-bottom:21px}
-  .paper-title a{gap:12px}
-  .paper-title .arrow{height:17px;width:17px}
+  .news,.resume section{display:block;padding-top:25px}
+  .news{margin-top:42px}
+  .news h2,.resume h2{margin-bottom:21px}
+  .news li+li{padding-top:19px;margin-top:19px}
+  .news li>a,.paper-title a{gap:12px}
+  .news .arrow,.paper-title .arrow{height:17px;width:17px}
   .section-title{font-size:42px;margin-bottom:24px}
   .research-paper{display:block;padding:23px 0 25px}
   .margin-label{font:500 14px/1.45 var(--sans);color:var(--accent);margin-bottom:10px}
