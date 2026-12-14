@@ -1,0 +1,13 @@
+---
+layout: default
+---
+<main id="main" class="frame reading resume">
+  {% assign download = site.data.resume.pdf | default: site.data.resume.download %}
+  <div class="resume-head">
+    <h1 class="section-title">Curriculum vitae</h1>
+    {% if download %}<a class="download" href="{{ download | escape }}">Download CV {% include arrow.html %}</a>{% endif %}
+  </div>
+  <section><h2>Education</h2><div>{{ site.data.resume.education | markdownify }}</div></section>
+  <section><h2>Work experience</h2><div>{{ site.data.resume.experience | markdownify }}</div></section>
+  <section><h2>Publications</h2><div>{% include paper-list.html mode="cv" %}</div></section>
+</main>

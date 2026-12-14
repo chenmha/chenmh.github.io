@@ -1,12 +1,16 @@
 {% if include.mode == "cv" %}
-<li class="cv-paper"><a href="{{ paper.url | relative_url }}">{{ paper.title | escape }}</a>
-  {% include paper-meta.html entry=paper compact=true %}
+<li class="cv-paper">
+  <a href="{{ paper.url | relative_url }}">{{ paper.title | escape }}</a>
+  {% include paper-meta.html entry=paper mode="cv" %}
 </li>
 {% else %}
-<article class="archive__item research-paper">
-  <h2 class="archive__item-title"><a href="{{ paper.url | relative_url }}">{{ paper.title | escape }}</a></h2>
-  {% include paper-meta.html entry=paper %}
-  {% if paper.summary and paper.summary != empty %}<p class="archive__item-excerpt">{{ paper.summary | escape }}</p>{% endif %}
-  {% include paper-links.html entry=paper %}
+<article class="research-paper">
+  <div class="margin-label">{% if include.mode == 'working' %}{% if include.number < 10 %}0{% endif %}{{ include.number }}{% else %}{{ paper.year | escape }}{% endif %}</div>
+  <div class="paper-body">
+    <h2 class="paper-title"><a href="{{ paper.url | relative_url }}"><span>{{ paper.title | escape }}</span> {% include arrow.html %}</a></h2>
+    {% include paper-meta.html entry=paper mode=include.mode %}
+    {% if paper.summary and paper.summary != empty %}<p class="summary">{{ paper.summary | escape }}</p>{% endif %}
+    {% include paper-links.html entry=paper inline=true %}
+  </div>
 </article>
 {% endif %}

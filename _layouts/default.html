@@ -1,31 +1,25 @@
 ---
-layout: compress
 ---
-
-{% include base_path %}
-
 <!doctype html>
-<html lang="{{ site.locale | slice: 0,2 }}" class="no-js"{% if site.site_theme == "dark" %} data-theme="dark"{% endif %}>
+<html lang="en">
   <head>
+    {% assign legacy = true %}
+    {% if page.layout == 'research' or page.layout == 'paper' or page.layout == 'home' or page.layout == 'resume' %}{% assign legacy = false %}{% endif %}
     {% include head.html %}
     {% include head/custom.html %}
+    <script>
+      try { if (localStorage.getItem("mc-theme")==="dark") document.documentElement.dataset.theme="dark"; } catch(e){}
+    </script>
   </head>
-
-  <body>
-
-    {% include browser-upgrade.html %}
+  <body class="scholar{% if legacy %} legacy{% endif %}">
+    <a href="#main" class="skip">Skip to content</a>
     {% include masthead.html %}
-
     {{ content }}
-
-    <div class="page__footer">
-      <footer>
-        {% include footer/custom.html %}
-        {% include footer.html %}
-      </footer>
-    </div>
-
-    {% include scripts.html %}
-
+    <footer class="colophon frame">
+      <span>© {{ site.time | date: '%Y' }} {{ site.data.profile.name | escape }}{% if site.data.profile.employer %} · {{ site.data.profile.employer | escape }}{% endif %}{% if site.data.profile.location %} · {{ site.data.profile.location | escape }}{% endif %}</span>
+      <nav aria-label="Site links"><a href="/sitemap/">Sitemap</a><a href="/feed.xml">Feed</a><a rel="nofollow" href="/admin/">Site admin</a></nav>
+    </footer>
+    {% if legacy %}{% include footer/custom.html %}{% endif %}
+    {% include analytics.html %}
   </body>
 </html>

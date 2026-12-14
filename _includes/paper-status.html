@@ -1,0 +1,9 @@
+{% assign record = include.entry %}
+{% assign journal = record.venue | strip %}
+{% if record.status == 'revise-resubmit' %}
+  {% assign journal = record.rr_venue | strip %}
+  <span class="revision">Revise &amp; Resubmit{% if journal != empty %} at <i>{{ journal | escape }}</i>{% endif %}</span>
+{% else %}
+  {% unless record.status == 'published' and journal != empty %}<span class="status">{{ site.data.paper_status[record.status] | default: "Working Paper" | escape }}</span>{% if journal != empty %} · {% endif %}{% endunless %}
+  {% if journal != empty %}<i>{{ journal | escape }}</i>{% endif %}
+{% endif %}

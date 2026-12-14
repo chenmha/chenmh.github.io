@@ -1,0 +1,25 @@
+---
+layout: default
+---
+{% assign profile = site.data.profile %}
+<main id="main" class="frame home">
+  <section class="intro{% unless profile.avatar %} no-photo{% endunless %}">
+    <div class="identity">
+      <h1>{{ profile.name | escape }}{% if profile.name_zh and profile.name_zh != empty %} <span lang="zh-CN">{{ profile.name_zh | escape }}</span>{% endif %}</h1>
+      <div class="bio">{{ profile.intro | markdownify }}</div>
+      <div class="contact">
+        {% if profile.email and profile.email != empty %}
+        <a href="mailto:{{ profile.email | escape | replace: '/at/', '&#64;' }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg>{{ profile.email | replace: '/at/', ' [at] ' | escape }}</a>
+        {% endif %}
+        <a href="/cv/"><svg width="17" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M8 12h8M8 16h6"/></svg>Curriculum vitae</a>
+        {% if profile.googlescholar %}<a href="{{ profile.googlescholar | escape }}">Google Scholar {% include arrow.html %}</a>{% endif %}
+        {% if profile.orcid %}<a href="{{ profile.orcid | escape }}">ORCID {% include arrow.html %}</a>{% endif %}
+        {% if profile.uri %}<a href="{{ profile.uri | escape }}">Website {% include arrow.html %}</a>{% endif %}
+      </div>
+    </div>
+    {% if profile.avatar and profile.avatar != empty %}
+    <figure class="portrait"><img src="{{ profile.avatar | escape }}" alt="{{ profile.name | escape }}" width="392" height="395" fetchpriority="high"></figure>
+    {% endif %}
+  </section>
+  {{ content }}
+</main>

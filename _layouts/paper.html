@@ -1,15 +1,18 @@
 ---
 layout: default
 ---
-<div id="main" role="main">
-  {% include sidebar.html %}
-  <article class="page">
-    <div class="page__inner-wrap">
-      <h1 class="page__title">{{ page.title | escape }}</h1>
-      {% include paper-meta.html entry=page %}
-      {% include paper-links.html entry=page %}
-      <section class="page__content">{{ content }}</section>
-      {% if page.share %}{% include social-share.html %}{% endif %}
-    </div>
+<main id="main" class="frame reading detail">
+  {% if page.status == "published" or page.status == "accepted" or page.status == "forthcoming" %}
+    <a class="back" href="/publications/">← &nbsp; Publications</a>
+  {% else %}
+    <a class="back" href="/working-paper/">← &nbsp; Working Papers</a>
+  {% endif %}
+  <article>
+    <h1>{{ page.title | escape }}</h1>
+    {% include paper-meta.html entry=page %}
+    {% include paper-links.html entry=page %}
+    {% assign body = content | strip %}
+    {% if body != empty %}<section class="abstract"><h2>Abstract</h2>{{ content }}</section>{% endif %}
+    {% if page.share %}<details class="sharing"><summary>Share</summary>{% include social-share.html %}</details>{% endif %}
   </article>
-</div>
+</main>

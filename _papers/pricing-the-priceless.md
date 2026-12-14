@@ -1,6 +1,7 @@
 ---
 title: "Pricing the priceless: the financing cost of biodiversity conservation"
 status: revise-resubmit
+rr_venue: Journal of Financial Economics
 published: true
 announce: false
 coauthors: Fukang Chen, Lin William Cong, Haoyu Gao, Jacopo Ponticelli

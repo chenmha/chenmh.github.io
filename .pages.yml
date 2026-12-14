@@ -25,7 +25,7 @@ content:
       label: 新增论文
     view:
       primary: title
-      fields: [title, status, venue, year, published]
+      fields: [title, status, rr_venue, venue, year, published]
     fields:
       - name: title
         label: 论文标题
@@ -45,6 +45,10 @@ content:
             - {value: accepted, label: Accepted}
             - {value: forthcoming, label: Forthcoming}
             - {value: published, label: Published}
+      - name: rr_venue
+        label: R&R 期刊（公开）
+        type: string
+        description: 仅当公开状态为 R&R 时展示。填写期刊全名即可，未填时只显示 Revise & Resubmit。仓库公开，请勿输入保密投稿信息。
       - name: published
         label: 在网站展示
         type: boolean
@@ -60,7 +64,7 @@ content:
         type: string
         description: 按署名顺序输入，以逗号分隔。页面自动加上 With。
       - name: venue
-        label: 期刊
+        label: 接收或发表期刊
         type: string
       - name: year
         label: 发表年份
@@ -123,6 +127,7 @@ content:
     path: _data/profile.yml
     fields:
       - {name: name, label: 姓名, type: string, required: true}
+      - {name: name_zh, label: 中文名（可选）, type: string}
       - name: avatar
         label: 头像
         type: image
